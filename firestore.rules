@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// REGRAS DE SEGURANÇA — é isto que protege os dados, não o código do app.
+// Publique com: npx firebase-tools deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cada pessoa só lê e grava as PRÓPRIAS sessões.
+    match /users/{uid}/sessions/{sessionId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['startedAt', 'endedAt', 'durationSec', 'completed'])
+        && request.resource.data.startedAt is timestamp
+        && request.resource.data.endedAt is timestamp
+        && request.resource.data.durationSec is int
+        && request.resource.data.durationSec >= 0
+        && request.resource.data.durationSec <= 4 * 60 * 60
+        && request.resource.data.completed is bool;
+
+      // Sessões não são editadas depois de salvas.
+      allow update: if false;
+    }
+
+    // Perfil (meta diária): só a própria pessoa lê e grava.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['dailyGoalMin'])
+        && request.resource.data.dailyGoalMin is int
+        && request.resource.data.dailyGoalMin >= 5
+        && request.resource.data.dailyGoalMin <= 600;
+    }
+
+    // Todo o resto é bloqueado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

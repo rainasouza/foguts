@@ -41,3 +41,10 @@ example
 # generated native folders
 /ios
 /android
+
+# chaves do Firebase (use .env.example como modelo)
+.env
+
+# Firebase CLI
+.firebase/
+firebase-debug.log

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <!-- viewport-fit=cover: usa a tela inteira no iPhone (com notch) quando instalado -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <meta name="description" content="Foguts — Focus. Be productive. Grow. Um pouco de progresso todo dia." />
+
+    <!-- PWA: o manifest diz ao celular o nome, o ícone e que o app abre sem barra do navegador -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#7B9268" />
+
+    <!-- iPhone/iPad: o Safari usa estas tags no lugar de partes do manifest -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Foguts" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+
+    <!-- Registra o service worker (gerado pelo Workbox no `npm run build:web`).
+         Só no site publicado: em desenvolvimento (localhost) ele não existe. -->
+    <script>
+      if ('serviceWorker' in navigator && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch((error) => {
+            console.error('Falha ao registrar o service worker:', error);
+          });
+        });
+      }
+    </script>
+  </head>
+
+  <body>
+    <noscript>Você precisa ativar o JavaScript para usar o Foguts.</noscript>
+    <!-- O app React é desenhado dentro desta div. -->
+    <div id="root"></div>
+  </body>
+</html>
